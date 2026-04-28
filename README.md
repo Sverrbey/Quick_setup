@@ -104,6 +104,33 @@ The printed path should point inside `.venv`.
 
 ## 4) Install packages correctly (inside the venv)
 
+### If you get: `No module named pip`
+
+This means the interpreter you’re using doesn’t currently have `pip` available.
+
+Try these in order **inside your activated venv**:
+
+1) **Bootstrap pip (recommended):**
+
+```bash
+python -m ensurepip --upgrade
+```
+
+2) **Then upgrade pip:**
+
+```bash
+python -m pip install --upgrade pip
+```
+
+If `ensurepip` is missing:
+
+- **Ubuntu/Debian:**
+  ```bash
+  sudo apt-get update
+  sudo apt-get install python3-pip python3-venv
+  ```
+- **Windows:** re-run the Python installer and make sure “pip” is selected (and optionally “Add Python to PATH”).
+
 ### Always upgrade pip first
 
 ```bash
